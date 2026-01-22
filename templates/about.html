@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "About" %} - Underground River{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">{% trans "About Underground River" %}</h1>
+
+    <div class="prose prose-lg max-w-none">
+        <!-- The Name -->
+        <section class="mb-8 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Why 'Underground River'?" %}</h2>
+            <p class="text-gray-700 mb-4">
+                {% trans "Our name honors the legacy of the Underground Railroad - the network of secret routes and safe houses that helped enslaved people escape to freedom in the 19th century. Those brave conductors and station masters risked everything to guide others to safety." %}
+            </p>
+            <p class="text-gray-700 mb-4">
+                {% trans "Today, communities face new challenges. ICE melts into water, and water flows into rivers - rivers that run underground, out of sight, carrying people to safety. We are the modern continuation of that tradition: neighbors helping neighbors, communities protecting communities." %}
+            </p>
+            <p class="text-gray-700">
+                {% trans "Just as the Underground Railroad relied on shared information and trust, Underground River empowers communities with knowledge while protecting everyone's privacy and anonymity." %}
+            </p>
+        </section>
+
+        <!-- How It Works -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "How It Works" %}</h2>
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                        <span class="text-primary font-semibold">1</span>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="font-medium text-gray-900">{% trans "Anonymous Reporting" %}</h3>
+                        <p class="text-gray-600">{% trans "Report sightings without any personal information. No account, no login, no tracking." %}</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                        <span class="text-primary font-semibold">2</span>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="font-medium text-gray-900">{% trans "Cell-Based Privacy" %}</h3>
+                        <p class="text-gray-600">{% trans "Exact locations are never stored. Reports are aggregated into ~5km cells, protecting specific addresses." %}</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                        <span class="text-primary font-semibold">3</span>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="font-medium text-gray-900">{% trans "Community Confirmation" %}</h3>
+                        <p class="text-gray-600">{% trans "Others can confirm sightings, increasing visibility. More confirmations = warmer colors on the map." %}</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                        <span class="text-primary font-semibold">4</span>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="font-medium text-gray-900">{% trans "Auto-Expiration" %}</h3>
+                        <p class="text-gray-600">{% trans "Reports expire after 24 hours. Old data is purged after 30 days." %}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy & Security -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Privacy & Security" %}</h2>
+            <div class="bg-gray-50 rounded-lg p-6">
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start">
+                        <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <strong>No accounts</strong> - No registration, no login, no way to track users
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <strong>No personal data</strong> - We don't collect names, emails, or any identifying info
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <strong>IP addresses hashed</strong> - Used only for rate limiting, never stored directly
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <strong>No exact locations</strong> - Only aggregated cell data, not coordinates
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <strong>Swiss hosting</strong> - Servers located in Switzerland, beyond US jurisdiction
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Hosting & Jurisdiction -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Hosting & Jurisdiction" %}</h2>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-6">
+                <p class="text-gray-700 mb-4">
+                    {% trans "Underground River is hosted on servers located in Switzerland. Switzerland has some of the strongest privacy laws in the world and is not subject to US jurisdiction or data requests." %}
+                </p>
+                <p class="text-gray-700">
+                    {% trans "Swiss law protects user privacy and requires Swiss court orders for any data disclosure. Since we don't collect personal data anyway, there's nothing to disclose." %}
+                </p>
+            </div>
+        </section>
+
+        <!-- Support -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Support the Project" %}</h2>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-6">
+                <p class="text-gray-700 mb-4">
+                    {% trans "Donations help with server costs, legal fees, and personal financing for the developers maintaining this project." %}
+                </p>
+                <div class="bg-white rounded-lg p-4 border border-amber-100">
+                    <div class="flex items-center mb-2">
+                        <svg class="h-6 w-6 text-amber-500 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z"/>
+                        </svg>
+                        <span class="font-semibold text-gray-800">Bitcoin</span>
+                    </div>
+                    <div class="font-mono text-sm bg-gray-100 p-3 rounded break-all select-all cursor-pointer" onclick="navigator.clipboard.writeText('bc1qvna42qu3r0js4qmdvgl0r6d2pgjngk2uh85xgv')">
+                        bc1qvna42qu3r0js4qmdvgl0r6d2pgjngk2uh85xgv
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">{% trans "Click to copy" %}</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Open Source -->
+        <section>
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Open Source" %}</h2>
+            <p class="text-gray-600">
+                {% trans "Underground River is open source. The code is available for review and adaptation by other communities." %}
+            </p>
+        </section>
+    </div>
+</div>
+{% endblock %}

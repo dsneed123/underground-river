@@ -1,0 +1,397 @@
+# Spanish translations for Underground River
+# Copyright (C) 2024
+# This file is distributed under the same license as the underground_river package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Underground River 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Navigation
+msgid "Map"
+msgstr "Mapa"
+
+msgid "Report"
+msgstr "Reportar"
+
+msgid "Missing"
+msgstr "Desaparecidos"
+
+msgid "Resources"
+msgstr "Recursos"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Select language"
+msgstr "Seleccionar idioma"
+
+msgid "Skip to main content"
+msgstr "Saltar al contenido principal"
+
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+msgid "Open main menu"
+msgstr "Abrir menú principal"
+
+# Disclaimer
+msgid "Important"
+msgstr "Importante"
+
+msgid "This platform is for community safety information sharing only. Reports are anonymous and unverified. Always prioritize your safety and consult legal resources before taking action."
+msgstr "Esta plataforma es solo para compartir información de seguridad comunitaria. Los reportes son anónimos y no verificados. Siempre priorice su seguridad y consulte recursos legales antes de actuar."
+
+# Map page
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Filter sightings by type"
+msgstr "Filtrar avistamientos por tipo"
+
+msgid "All Types"
+msgstr "Todos los tipos"
+
+msgid "Vehicle"
+msgstr "Vehículo"
+
+msgid "Checkpoint"
+msgstr "Punto de control"
+
+msgid "Activity"
+msgstr "Actividad"
+
+msgid "Other"
+msgstr "Otro"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Refresh sightings"
+msgstr "Actualizar avistamientos"
+
+msgid "Map showing sighting locations"
+msgstr "Mapa mostrando ubicaciones de avistamientos"
+
+msgid "active sightings"
+msgstr "avistamientos activos"
+
+msgid "in last hour"
+msgstr "en la última hora"
+
+msgid "Last updated"
+msgstr "Última actualización"
+
+msgid "confirmation(s)"
+msgstr "confirmación(es)"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+# Report page
+msgid "Report Sighting"
+msgstr "Reportar Avistamiento"
+
+msgid "Report a Sighting"
+msgstr "Reportar un Avistamiento"
+
+msgid "Location"
+msgstr "Ubicación"
+
+msgid "Click on the map or use your current location"
+msgstr "Haga clic en el mapa o use su ubicación actual"
+
+msgid "Click to select location"
+msgstr "Haga clic para seleccionar ubicación"
+
+msgid "Use my location"
+msgstr "Usar mi ubicación"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Select type..."
+msgstr "Seleccionar tipo..."
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "optional"
+msgstr "opcional"
+
+msgid "Add details about what you observed..."
+msgstr "Agregue detalles sobre lo que observó..."
+
+msgid "characters"
+msgstr "caracteres"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Submit Report"
+msgstr "Enviar Reporte"
+
+msgid "Report submitted successfully!"
+msgstr "¡Reporte enviado exitosamente!"
+
+msgid "Your anonymous report has been added to the map. Thank you for contributing to community safety."
+msgstr "Su reporte anónimo ha sido agregado al mapa. Gracias por contribuir a la seguridad comunitaria."
+
+msgid "View on map"
+msgstr "Ver en el mapa"
+
+msgid "Error submitting report"
+msgstr "Error al enviar el reporte"
+
+# About page
+msgid "About Underground River"
+msgstr "Acerca de Underground River"
+
+msgid "Our Mission"
+msgstr "Nuestra Misión"
+
+msgid "Underground River is a community-driven platform designed to help communities share safety information. Our goal is to empower people with knowledge while protecting privacy and anonymity."
+msgstr "Underground River es una plataforma impulsada por la comunidad diseñada para ayudar a las comunidades a compartir información de seguridad. Nuestro objetivo es empoderar a las personas con conocimiento mientras protegemos la privacidad y el anonimato."
+
+msgid "How It Works"
+msgstr "Cómo Funciona"
+
+msgid "Anonymous Reporting"
+msgstr "Reportes Anónimos"
+
+msgid "Community members can report sightings without providing any personal information."
+msgstr "Los miembros de la comunidad pueden reportar avistamientos sin proporcionar información personal."
+
+msgid "Location Aggregation"
+msgstr "Agregación de Ubicación"
+
+msgid "Exact locations are aggregated into hexagonal cells to protect privacy while still being useful."
+msgstr "Las ubicaciones exactas se agregan en celdas hexagonales para proteger la privacidad mientras siguen siendo útiles."
+
+msgid "Community Confirmation"
+msgstr "Confirmación Comunitaria"
+
+msgid "Others can confirm sightings, increasing visibility and reliability."
+msgstr "Otros pueden confirmar avistamientos, aumentando la visibilidad y confiabilidad."
+
+msgid "Automatic Expiration"
+msgstr "Expiración Automática"
+
+msgid "Reports automatically expire after 24 hours to ensure information stays current."
+msgstr "Los reportes expiran automáticamente después de 24 horas para asegurar que la información se mantenga actualizada."
+
+msgid "Privacy & Security"
+msgstr "Privacidad y Seguridad"
+
+msgid "No personal information is collected or stored"
+msgstr "No se recopila ni almacena información personal"
+
+msgid "No account required to view or submit reports"
+msgstr "No se requiere cuenta para ver o enviar reportes"
+
+msgid "IP addresses are hashed, never stored directly"
+msgstr "Las direcciones IP se encriptan, nunca se almacenan directamente"
+
+msgid "Exact locations are never stored - only aggregated cell data"
+msgstr "Las ubicaciones exactas nunca se almacenan - solo datos de celdas agregados"
+
+msgid "Data is automatically purged after 30 days"
+msgstr "Los datos se eliminan automáticamente después de 30 días"
+
+msgid "Legal Disclaimer"
+msgstr "Aviso Legal"
+
+msgid "This platform is provided for informational purposes only. Reports are submitted anonymously by community members and are not verified. We make no guarantees about the accuracy of any information displayed. Users should exercise their own judgment and always prioritize their personal safety. This platform is not affiliated with any government agency or law enforcement organization."
+msgstr "Esta plataforma se proporciona solo con fines informativos. Los reportes son enviados anónimamente por miembros de la comunidad y no están verificados. No hacemos garantías sobre la exactitud de la información mostrada. Los usuarios deben ejercer su propio juicio y siempre priorizar su seguridad personal. Esta plataforma no está afiliada a ninguna agencia gubernamental u organización de cumplimiento de la ley."
+
+msgid "Open Source"
+msgstr "Código Abierto"
+
+msgid "Underground River is open source software. The code is available for review and contribution."
+msgstr "Underground River es software de código abierto. El código está disponible para revisión y contribución."
+
+# Resources page
+msgid "Know Your Rights & Resources"
+msgstr "Conozca Sus Derechos y Recursos"
+
+msgid "Know Your Rights"
+msgstr "Conozca Sus Derechos"
+
+msgid "Right to Remain Silent"
+msgstr "Derecho a Guardar Silencio"
+
+msgid "You have the right to remain silent. You do not have to answer questions about where you were born, your immigration status, or any other personal information."
+msgstr "Usted tiene derecho a guardar silencio. No tiene que responder preguntas sobre dónde nació, su estatus migratorio, ni ninguna otra información personal."
+
+msgid "Right to an Attorney"
+msgstr "Derecho a un Abogado"
+
+msgid "You have the right to speak with an attorney. If you cannot afford one, you may be entitled to a free lawyer."
+msgstr "Usted tiene derecho a hablar con un abogado. Si no puede pagar uno, puede tener derecho a un abogado gratuito."
+
+msgid "Do Not Sign Documents"
+msgstr "No Firme Documentos"
+
+msgid "Do not sign any documents without first consulting with a lawyer. Signing documents could affect your legal rights."
+msgstr "No firme ningún documento sin consultar primero con un abogado. Firmar documentos podría afectar sus derechos legales."
+
+msgid "Document Everything"
+msgstr "Documente Todo"
+
+msgid "Try to remember badge numbers, patrol car numbers, and other identifying information. Write down everything as soon as possible."
+msgstr "Intente recordar números de placa, números de patrulla y otra información identificativa. Escriba todo lo antes posible."
+
+msgid "Emergency Contacts"
+msgstr "Contactos de Emergencia"
+
+msgid "National Immigration Law Center"
+msgstr "Centro Nacional de Leyes de Inmigración"
+
+msgid "Legal resources and advocacy"
+msgstr "Recursos legales y defensa"
+
+msgid "ACLU"
+msgstr "ACLU"
+
+msgid "Know Your Rights resources"
+msgstr "Recursos de Conozca Sus Derechos"
+
+msgid "United We Dream"
+msgstr "United We Dream"
+
+msgid "Immigration youth network"
+msgstr "Red juvenil de inmigración"
+
+msgid "Immigrant Legal Resource Center"
+msgstr "Centro de Recursos Legales para Inmigrantes"
+
+msgid "Legal training and resources"
+msgstr "Capacitación legal y recursos"
+
+msgid "Family Preparedness"
+msgstr "Preparación Familiar"
+
+msgid "Create a family emergency plan with designated contacts"
+msgstr "Cree un plan de emergencia familiar con contactos designados"
+
+msgid "Keep important documents in a safe, accessible place"
+msgstr "Mantenga documentos importantes en un lugar seguro y accesible"
+
+msgid "Memorize important phone numbers"
+msgstr "Memorice números de teléfono importantes"
+
+msgid "Designate someone to care for children if needed"
+msgstr "Designe a alguien para cuidar a los niños si es necesario"
+
+msgid "Keep a written power of attorney document"
+msgstr "Mantenga un documento de poder notarial por escrito"
+
+msgid "Disclaimer"
+msgstr "Aviso"
+
+msgid "This information is provided for educational purposes only and does not constitute legal advice. Laws vary by location and situation. Always consult with a qualified attorney for legal guidance specific to your situation."
+msgstr "Esta información se proporciona solo con fines educativos y no constituye asesoramiento legal. Las leyes varían según la ubicación y la situación. Siempre consulte con un abogado calificado para orientación legal específica para su situación."
+
+# Missing persons
+msgid "Missing Persons"
+msgstr "Personas Desaparecidas"
+
+msgid "Search by name or location..."
+msgstr "Buscar por nombre o ubicación..."
+
+msgid "Search missing persons"
+msgstr "Buscar personas desaparecidas"
+
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
+msgid "All statuses"
+msgstr "Todos los estados"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Age"
+msgstr "Edad"
+
+msgid "Last seen"
+msgstr "Visto por última vez"
+
+msgid "Verified"
+msgstr "Verificado"
+
+msgid "Pagination"
+msgstr "Paginación"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "No results found"
+msgstr "No se encontraron resultados"
+
+msgid "Try adjusting your search or filter criteria."
+msgstr "Intente ajustar sus criterios de búsqueda o filtro."
+
+msgid "No missing persons entries are currently available."
+msgstr "No hay entradas de personas desaparecidas disponibles actualmente."
+
+msgid "Back to list"
+msgstr "Volver a la lista"
+
+msgid "Verified Entry"
+msgstr "Entrada Verificada"
+
+msgid "Last Seen Date"
+msgstr "Fecha de Última Vista"
+
+msgid "Last Seen Location"
+msgstr "Ubicación de Última Vista"
+
+msgid "Source"
+msgstr "Fuente"
+
+msgid "Contact Information"
+msgstr "Información de Contacto"
+
+msgid "Submit an Anonymous Tip"
+msgstr "Enviar una Pista Anónima"
+
+msgid "Your Information"
+msgstr "Su Información"
+
+msgid "Share any information you have..."
+msgstr "Comparta cualquier información que tenga..."
+
+msgid "Where did you see this person?"
+msgstr "¿Dónde vio a esta persona?"
+
+msgid "Submit Tip"
+msgstr "Enviar Pista"
+
+msgid "Thank you. Your tip has been submitted anonymously."
+msgstr "Gracias. Su pista ha sido enviada anónimamente."
+
+msgid "Error submitting tip. Please try again."
+msgstr "Error al enviar la pista. Por favor intente de nuevo."
+
+msgid "Tips are submitted anonymously. No personal information is collected."
+msgstr "Las pistas se envían anónimamente. No se recopila información personal."
+
+# Footer
+msgid "Community safety information platform"
+msgstr "Plataforma de información de seguridad comunitaria"
+
+msgid "This platform does not collect personal information. Reports are anonymous."
+msgstr "Esta plataforma no recopila información personal. Los reportes son anónimos."

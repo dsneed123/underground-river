@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Resources" %} - Underground River{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">{% trans "Know Your Rights & Resources" %}</h1>
+
+    <div class="space-y-8">
+        <!-- Know Your Rights Section -->
+        <section class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <svg class="h-6 w-6 text-primary mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                {% trans "Know Your Rights" %}
+            </h2>
+            <div class="space-y-4">
+                <div class="border-l-4 border-primary pl-4">
+                    <h3 class="font-medium text-gray-900">{% trans "Right to Remain Silent" %}</h3>
+                    <p class="text-gray-600 text-sm">{% trans "You have the right to remain silent. You do not have to answer questions about where you were born, your immigration status, or any other personal information." %}</p>
+                </div>
+                <div class="border-l-4 border-primary pl-4">
+                    <h3 class="font-medium text-gray-900">{% trans "Right to an Attorney" %}</h3>
+                    <p class="text-gray-600 text-sm">{% trans "You have the right to speak with an attorney. If you cannot afford one, you may be entitled to a free lawyer." %}</p>
+                </div>
+                <div class="border-l-4 border-primary pl-4">
+                    <h3 class="font-medium text-gray-900">{% trans "Do Not Sign Documents" %}</h3>
+                    <p class="text-gray-600 text-sm">{% trans "Do not sign any documents without first consulting with a lawyer. Signing documents could affect your legal rights." %}</p>
+                </div>
+                <div class="border-l-4 border-primary pl-4">
+                    <h3 class="font-medium text-gray-900">{% trans "Document Everything" %}</h3>
+                    <p class="text-gray-600 text-sm">{% trans "Try to remember badge numbers, patrol car numbers, and other identifying information. Write down everything as soon as possible." %}</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contacts Section -->
+        <section class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <svg class="h-6 w-6 text-red-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                {% trans "Emergency Contacts" %}
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">{% trans "National Immigration Law Center" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Legal resources and advocacy" %}</p>
+                    <a href="https://www.nilc.org" target="_blank" rel="noopener noreferrer" class="text-primary text-sm hover:underline">www.nilc.org</a>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">{% trans "ACLU" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Know Your Rights resources" %}</p>
+                    <a href="https://www.aclu.org/know-your-rights" target="_blank" rel="noopener noreferrer" class="text-primary text-sm hover:underline">www.aclu.org/know-your-rights</a>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">{% trans "United We Dream" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Immigration youth network" %}</p>
+                    <a href="https://unitedwedream.org" target="_blank" rel="noopener noreferrer" class="text-primary text-sm hover:underline">unitedwedream.org</a>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">{% trans "Immigrant Legal Resource Center" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Legal training and resources" %}</p>
+                    <a href="https://www.ilrc.org" target="_blank" rel="noopener noreferrer" class="text-primary text-sm hover:underline">www.ilrc.org</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family Preparedness Section -->
+        <section class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <svg class="h-6 w-6 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                {% trans "Family Preparedness" %}
+            </h2>
+            <ul class="space-y-3 text-gray-600">
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {% trans "Create a family emergency plan with designated contacts" %}
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {% trans "Keep important documents in a safe, accessible place" %}
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {% trans "Memorize important phone numbers" %}
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {% trans "Designate someone to care for children if needed" %}
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {% trans "Keep a written power of attorney document" %}
+                </li>
+            </ul>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+            <p class="text-sm text-yellow-800">
+                <strong>{% trans "Disclaimer" %}:</strong>
+                {% trans "This information is provided for educational purposes only and does not constitute legal advice. Laws vary by location and situation. Always consult with a qualified attorney for legal guidance specific to your situation." %}
+            </p>
+        </section>
+    </div>
+</div>
+{% endblock %}

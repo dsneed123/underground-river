@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Legal" %} - Underground River{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">{% trans "Legal Information" %}</h1>
+
+    <div class="prose prose-lg max-w-none space-y-8">
+
+        <!-- Legal Status -->
+        <section class="bg-green-50 border border-green-200 rounded-lg p-6">
+            <h2 class="text-xl font-semibold text-green-800 mb-4">{% trans "Why This Platform Is Legal" %}</h2>
+            <div class="space-y-4 text-gray-700">
+                <p>
+                    <strong>First Amendment Protection:</strong> Sharing publicly observable information about government activity in public spaces is protected speech under the First Amendment. Reporting the presence of law enforcement vehicles or checkpoints in public areas is not illegal.
+                </p>
+                <p>
+                    <strong>No Obstruction:</strong> This platform does not interfere with law enforcement operations. It simply aggregates publicly available information that anyone can observe. Sharing information about police presence is legal - apps like Waze do this routinely.
+                </p>
+                <p>
+                    <strong>No Personal Data:</strong> We collect no personal information, maintain no user accounts, and store no identifying data. There is nothing to subpoena.
+                </p>
+                <p>
+                    <strong>Swiss Jurisdiction:</strong> Our servers are located in Switzerland, which has strong privacy protections and is not subject to US court orders or data requests without Swiss judicial approval.
+                </p>
+            </div>
+        </section>
+
+        <!-- What We Don't Do -->
+        <section class="bg-white border border-gray-200 rounded-lg p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "What This Platform Does NOT Do" %}</h2>
+            <ul class="space-y-3 text-gray-600">
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-red-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Does NOT advise anyone to evade law enforcement
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-red-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Does NOT interfere with or obstruct any law enforcement operation
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-red-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Does NOT collect, store, or share any personal information
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-red-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Does NOT verify the accuracy of any user-submitted reports
+                </li>
+                <li class="flex items-start">
+                    <svg class="h-5 w-5 text-red-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Does NOT provide legal advice
+                </li>
+            </ul>
+        </section>
+
+        <!-- Legal Precedent -->
+        <section class="bg-white border border-gray-200 rounded-lg p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Legal Precedent" %}</h2>
+            <div class="space-y-4 text-gray-700">
+                <p>
+                    <strong>Traffic & Police Monitoring Apps:</strong> Applications like Waze, which allow users to report police locations, DUI checkpoints, and speed traps, have operated legally for over a decade. Courts have consistently held that sharing information about publicly visible law enforcement activity is protected speech.
+                </p>
+                <p>
+                    <strong>Citizen Journalism:</strong> Recording and reporting on police activity in public spaces is protected under the First Amendment. Multiple federal courts have affirmed the right to record police.
+                </p>
+                <p>
+                    <strong>No Duty to Assist:</strong> Private citizens have no legal obligation to assist law enforcement, and sharing publicly available information does not constitute obstruction.
+                </p>
+            </div>
+        </section>
+
+        <!-- Data We Store -->
+        <section class="bg-white border border-gray-200 rounded-lg p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Data We Store" %}</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-900">Data</th>
+                            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-900">Stored?</th>
+                            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-900">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-2 text-sm text-gray-600">Exact coordinates</td>
+                            <td class="px-4 py-2 text-sm text-red-600 font-semibold">NO</td>
+                            <td class="px-4 py-2 text-sm text-gray-600">Converted to ~5km cell ID only</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 text-sm text-gray-600">IP addresses</td>
+                            <td class="px-4 py-2 text-sm text-red-600 font-semibold">NO</td>
+                            <td class="px-4 py-2 text-sm text-gray-600">Hashed for rate limiting, not stored</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 text-sm text-gray-600">User accounts</td>
+                            <td class="px-4 py-2 text-sm text-red-600 font-semibold">NO</td>
+                            <td class="px-4 py-2 text-sm text-gray-600">No registration required</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 text-sm text-gray-600">Cell ID + sighting type</td>
+                            <td class="px-4 py-2 text-sm text-green-600 font-semibold">YES</td>
+                            <td class="px-4 py-2 text-sm text-gray-600">Aggregated, anonymous, auto-deleted</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 text-sm text-gray-600">Optional description</td>
+                            <td class="px-4 py-2 text-sm text-green-600 font-semibold">YES</td>
+                            <td class="px-4 py-2 text-sm text-gray-600">User-provided, auto-deleted after 30 days</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="bg-yellow-50 border-l-4 border-yellow-400 p-6">
+            <h2 class="text-xl font-semibold text-yellow-800 mb-4">{% trans "Disclaimer" %}</h2>
+            <div class="text-sm text-yellow-800 space-y-3">
+                <p>
+                    This platform is provided for informational purposes only. All reports are submitted anonymously by community members and are not verified for accuracy.
+                </p>
+                <p>
+                    We make no guarantees about the accuracy, completeness, or reliability of any information displayed. Users should exercise their own judgment and always prioritize personal safety.
+                </p>
+                <p>
+                    This platform is not affiliated with any government agency, law enforcement organization, or political group. The information provided does not constitute legal advice.
+                </p>
+                <p>
+                    By using this platform, you agree that the operators are not liable for any actions taken based on information found here.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="bg-white border border-gray-200 rounded-lg p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">{% trans "Legal Inquiries" %}</h2>
+            <p class="text-gray-600">
+                For legal inquiries, contact our Swiss-based legal representative. Note that we cannot provide any user data because we do not collect any.
+            </p>
+        </section>
+
+    </div>
+</div>
+{% endblock %}

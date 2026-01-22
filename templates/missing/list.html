@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Missing Persons" %} - Underground River{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4 md:mb-0">{% trans "Missing Persons" %}</h1>
+
+        <!-- Search and filters -->
+        <form method="get" class="flex flex-col sm:flex-row gap-2">
+            <input type="text" name="q" value="{{ search_query }}"
+                   placeholder="{% trans 'Search by name or location...' %}"
+                   class="px-4 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary"
+                   aria-label="{% trans 'Search missing persons' %}">
+            <select name="status"
+                    class="px-4 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary"
+                    aria-label="{% trans 'Filter by status' %}">
+                <option value="">{% trans "All statuses" %}</option>
+                {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit"
+                    class="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                {% trans "Search" %}
+            </button>
+        </form>
+    </div>
+
+    {% if missing_persons %}
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {% for person in missing_persons %}
+        <article class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition-shadow">
+            <a href="{% url 'missing-detail' person.pk %}" class="block">
+                {% if person.photo %}
+                <img src="{{ person.photo.url }}" alt="{{ person.name }}"
+                     class="w-full h-48 object-cover">
+                {% else %}
+                <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                    <svg class="h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                {% endif %}
+
+                <div class="p-4">
+                    <div class="flex items-start justify-between">
+                        <h2 class="text-lg font-semibold text-gray-900">{{ person.name }}</h2>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
+                            {% if person.status == 'missing' %}bg-red-100 text-red-800
+                            {% elif person.status == 'found' %}bg-green-100 text-green-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {{ person.get_status_display }}
+                        </span>
+                    </div>
+
+                    {% if person.age %}
+                    <p class="text-sm text-gray-600 mt-1">
+                        {% trans "Age" %}: {{ person.age }}
+                    </p>
+                    {% endif %}
+
+                    {% if person.last_seen_location %}
+                    <p class="text-sm text-gray-500 mt-2">
+                        <svg class="inline h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        {{ person.last_seen_location }}
+                    </p>
+                    {% endif %}
+
+                    {% if person.last_seen_date %}
+                    <p class="text-xs text-gray-400 mt-2">
+                        {% trans "Last seen" %}: {{ person.last_seen_date }}
+                    </p>
+                    {% endif %}
+
+                    {% if person.is_verified %}
+                    <span class="inline-flex items-center mt-2 text-xs text-green-600">
+                        <svg class="h-3 w-3 mr-1" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        {% trans "Verified" %}
+                    </span>
+                    {% endif %}
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav class="mt-8 flex justify-center" aria-label="{% trans 'Pagination' %}">
+        <ul class="flex space-x-2">
+            {% if page_obj.has_previous %}
+            <li>
+                <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}"
+                   class="px-3 py-2 bg-white border rounded-md hover:bg-gray-50">
+                    {% trans "Previous" %}
+                </a>
+            </li>
+            {% endif %}
+
+            <li class="px-3 py-2 bg-primary text-white rounded-md">
+                {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            </li>
+
+            {% if page_obj.has_next %}
+            <li>
+                <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}"
+                   class="px-3 py-2 bg-white border rounded-md hover:bg-gray-50">
+                    {% trans "Next" %}
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">{% trans "No results found" %}</h3>
+        <p class="mt-1 text-sm text-gray-500">
+            {% if search_query %}
+            {% trans "Try adjusting your search or filter criteria." %}
+            {% else %}
+            {% trans "No missing persons entries are currently available." %}
+            {% endif %}
+        </p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

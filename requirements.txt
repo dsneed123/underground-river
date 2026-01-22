@@ -1,0 +1,28 @@
+# Django core
+Django>=5.0,<6.0
+djangorestframework>=3.14
+django-cors-headers>=4.0
+
+# Database
+psycopg2-binary>=2.9
+
+# Environment
+python-dotenv>=1.0
+
+# Caching & Task Queue
+redis>=5.0
+celery>=5.3
+django-redis>=5.4
+
+# Geospatial
+h3>=3.7
+
+# Images
+Pillow>=10.0
+
+# Production
+gunicorn>=21.0
+whitenoise>=6.6
+
+# Development
+django-debug-toolbar>=4.0

@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Map" %} - Underground River{% endblock %}
+
+{% block extra_css %}
+<style>
+    #map {
+        height: calc(100vh - 180px);
+        min-height: 400px;
+    }
+    @media (max-width: 768px) {
+        #map {
+            height: calc(100vh - 220px);
+            min-height: 300px;
+        }
+        /* Compact controls on mobile */
+        .map-controls-row {
+            flex-direction: column;
+            gap: 8px;
+        }
+    }
+    /* Hide info banner on very small screens after first view */
+    @media (max-width: 480px) {
+        #info-banner .text-xs {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex flex-col h-full">
+    <!-- Info banner - collapsible -->
+    <div id="info-banner" class="bg-blue-50 border-b border-blue-200">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="text-sm text-blue-800">
+                        <p class="font-semibold mb-1">{% trans "Community Safety Map" %}</p>
+                        <p class="text-blue-700">
+                            {% trans "This map shows anonymous community reports of ICE activity. Circles indicate areas with reported sightings - larger/redder circles mean more reports. Click any circle for details. All reports expire after 24 hours." %}
+                        </p>
+                        <div class="mt-2 flex flex-wrap gap-3 text-xs">
+                            <span class="inline-flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-blue-500 mr-1"></span>
+                                {% trans "1 report" %}
+                            </span>
+                            <span class="inline-flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-yellow-500 mr-1"></span>
+                                {% trans "3-4 reports" %}
+                            </span>
+                            <span class="inline-flex items-center">
+                                <span class="w-3 h-3 rounded-full bg-red-500 mr-1"></span>
+                                {% trans "10+ reports" %}
+                            </span>
+                            <span class="text-blue-600">|</span>
+                            <span>{% trans "Zoom in for detail, zoom out for overview" %}</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="close-info-banner" class="flex-shrink-0 text-blue-400 hover:text-blue-600" aria-label="{% trans 'Close info' %}">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="max-w-7xl mx-auto px-4 py-2 w-full">
+        {% include 'includes/disclaimer.html' %}
+    </div>
+
+    <!-- Map controls -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 py-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Filter controls -->
+                <div class="flex items-center space-x-4">
+                    <label class="text-sm font-medium text-gray-700">{% trans "Filter" %}:</label>
+                    <select id="sighting-filter"
+                            class="text-sm border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                            aria-label="{% trans 'Filter sightings by type' %}">
+                        <option value="all">{% trans "All Types" %}</option>
+                        <option value="vehicle">{% trans "Vehicle" %}</option>
+                        <option value="checkpoint">{% trans "Checkpoint" %}</option>
+                        <option value="activity">{% trans "Activity" %}</option>
+                        <option value="other">{% trans "Other" %}</option>
+                    </select>
+                    <button id="show-info-btn" class="hidden text-sm text-blue-600 hover:text-blue-800 underline">
+                        {% trans "What is this?" %}
+                    </button>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="flex items-center space-x-2">
+                    <button id="refresh-btn"
+                            class="inline-flex items-center px-3 py-1.5 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary"
+                            aria-label="{% trans 'Refresh sightings' %}">
+                        <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        {% trans "Refresh" %}
+                    </button>
+                    <a href="{% url 'report' %}"
+                       class="inline-flex items-center px-3 py-1.5 border border-transparent rounded-md text-sm font-medium text-white bg-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                        <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        {% trans "Report" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map container -->
+    <div id="map" role="application" aria-label="{% trans 'Map showing sighting locations' %}"></div>
+
+    <!-- Stats bar -->
+    <div class="bg-white border-t shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-2">
+            <div class="flex flex-wrap justify-between items-center gap-2 text-sm">
+                <div id="stats-display" class="flex items-center gap-3 text-gray-700">
+                    <span class="inline-flex items-center">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-1.5 animate-pulse"></span>
+                        <span id="active-count" class="font-semibold">0</span>
+                        <span class="text-gray-500 ml-1 hidden sm:inline">{% trans "active" %}</span>
+                    </span>
+                    <span class="text-gray-300">|</span>
+                    <span class="inline-flex items-center">
+                        <span id="recent-count" class="font-semibold">0</span>
+                        <span class="text-gray-500 ml-1">{% trans "new (1h)" %}</span>
+                    </span>
+                </div>
+                <div class="text-xs text-gray-400 hidden sm:block">
+                    {% trans "Updated" %}: <span id="last-updated">--</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sighting popup template -->
+<template id="sighting-popup-template">
+    <div class="sighting-popup p-2">
+        <div class="font-medium text-gray-900 mb-1">
+            <span class="sighting-type"></span>
+        </div>
+        <div class="text-sm text-gray-600 mb-2">
+            <span class="sighting-time"></span>
+        </div>
+        <div class="text-sm text-gray-500 mb-2 sighting-description"></div>
+        <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">
+                <span class="confirmation-count">1</span> {% trans "confirmation(s)" %}
+            </span>
+            <button class="confirm-btn text-xs px-2 py-1 bg-green-100 text-green-700 rounded hover:bg-green-200">
+                {% trans "Confirm" %}
+            </button>
+        </div>
+    </div>
+</template>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/utils.js' %}"></script>
+<script src="{% static 'js/map.js' %}"></script>
+<script src="{% static 'js/sightings.js' %}"></script>
+<script>
+    // Initialize map on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        initMap();
+        loadSightings();
+        loadStats();
+
+        // Auto-refresh every 2 minutes
+        setInterval(function() {
+            loadSightings();
+            loadStats();
+        }, 120000);
+
+        // Manual refresh button
+        document.getElementById('refresh-btn').addEventListener('click', function() {
+            loadSightings();
+            loadStats();
+        });
+
+        // Filter change
+        document.getElementById('sighting-filter').addEventListener('change', function() {
+            filterSightings(this.value);
+        });
+
+        // Info banner toggle
+        const infoBanner = document.getElementById('info-banner');
+        const closeBtn = document.getElementById('close-info-banner');
+        const showInfoBtn = document.getElementById('show-info-btn');
+
+        // Check if user dismissed banner before
+        if (localStorage.getItem('infoBannerDismissed')) {
+            infoBanner.classList.add('hidden');
+            showInfoBtn.classList.remove('hidden');
+        }
+
+        closeBtn.addEventListener('click', function() {
+            infoBanner.classList.add('hidden');
+            showInfoBtn.classList.remove('hidden');
+            localStorage.setItem('infoBannerDismissed', 'true');
+        });
+
+        showInfoBtn.addEventListener('click', function() {
+            infoBanner.classList.remove('hidden');
+            showInfoBtn.classList.add('hidden');
+            localStorage.removeItem('infoBannerDismissed');
+        });
+    });
+</script>
+{% endblock %}
